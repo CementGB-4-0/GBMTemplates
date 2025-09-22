@@ -402,3 +402,5 @@ FodyWeavers.xsd
 
 ref/**/*
 !ref/README.*
+
+dist/manifest.json
