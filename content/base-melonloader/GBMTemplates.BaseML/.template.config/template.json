@@ -1,0 +1,32 @@
+﻿{
+  "$schema": "https://json.schemastore.org/template",
+  "author": "TheUltimateNuke",
+  "classifications": [ "Common", "IL2CPP", "Modding", "GBMTemplates" ],
+  "identity": "GBMTemplates.BaseML",
+  "name": "Standard Gang Beasts MelonLoader Mod Template",
+  "shortName": "gbm-base",
+  "sourceName":"gbm-base",
+  "tags": {
+    "language": "C#",
+    "type": "project"
+  },
+  "primaryOutputs": [
+    {
+      "path": "GBMTemplates.BaseML.csproj"
+    }
+  ],
+  "symbols": {
+    "authorName": {
+      "type": "parameter",
+      "displayName": "Author Name",
+      "defaultValue": "Me",
+      "replaces": "authorName"
+    },
+    "beginningVersion": {
+      "type": "parameter",
+      "displayName": "Beginning Version",
+      "defaultValue": "1.0.0",
+      "replaces": "1.0.0"
+    }
+  }
+}
