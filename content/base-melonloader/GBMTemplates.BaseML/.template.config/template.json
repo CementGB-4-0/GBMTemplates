@@ -1,11 +1,11 @@
 ﻿{
   "$schema": "https://json.schemastore.org/template",
   "author": "TheUltimateNuke",
-  "classifications": [ "Common", "IL2CPP", "Modding", "GBMTemplates" ],
+  "classifications": [ "Common", "Class Library", "IL2CPP", "Modding", "GBMTemplates" ],
   "identity": "GBMTemplates.BaseML",
-  "name": "Standard Gang Beasts MelonLoader Mod Template",
+  "name": "Gang Beasts Mod Template (MelonLoader Base)",
   "shortName": "gbm-base",
-  "sourceName":"gbm-base",
+  "sourceName":"GBMTemplates.BaseML",
   "tags": {
     "language": "C#",
     "type": "project"
