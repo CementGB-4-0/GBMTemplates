@@ -3,6 +3,8 @@
 ##
 ## Get latest from https://github.com/github/gitignore/blob/main/VisualStudio.gitignore
 
+## This file has also been tweaked to ignore files more specific to this particular project.
+
 # User-specific files
 *.rsuser
 *.suo
@@ -400,5 +402,18 @@ FodyWeavers.xsd
 *.sln.iml
 .idea/
 
-ref/**/*
+# .dll reference ignores
+ref/*.dll
+ref/Il2CppAssemblies/**/*.dll
 !ref/README.*
+
+# Distribution ignores
+dist/
+build/
+
+# Thunderstore package ignores
+pkg/thunderstore.toml
+pkg/README.md
+pkg/Mods/
+pkg/UserLibs/
+pkg/Plugins/

@@ -1,116 +1,160 @@
 ﻿<Project Sdk="Microsoft.NET.Sdk">
-  <PropertyGroup>
-    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
-    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
-
-    <!-- Feel free to change these if needed -->
-    <AssemblyName>GBMTemplates.Standalone</AssemblyName>
-    <Author>TheUltimateNuke</Author>
-    <Version>1.0.0</Version>
-    <!-- -->
-
-    <TargetFramework>net6.0</TargetFramework>
-    
-    <GenerateAssemblyInfo>true</GenerateAssemblyInfo>
-    <LangVersion>12</LangVersion>
-    <DefineConstants>$(DefineConstants);MELONLOADER</DefineConstants>
-    <Nullable>disable</Nullable>
-
-    <OutputType>Library</OutputType>
-
-    <RestoreAdditionalProjectSources>
-      https://api.nuget.org/v3/index.json;
-      https://www.nuget.org/api/v2/;
-      https://nuget.bepinex.dev/v3/index.json
-    </RestoreAdditionalProjectSources>
-    
-	  <!-- <CopyLocalLockFileAssemblies>true</CopyLocalLockFileAssemblies> -->
-  </PropertyGroup>
-  
-  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
-    <PlatformTarget>AnyCPU</PlatformTarget>
-    <DebugSymbols>true</DebugSymbols>
-    <DebugType>embedded</DebugType>
-
-    <ErrorReport>prompt</ErrorReport>
-    <DefineConstants>$(DefineConstants);DEBUG;TRACE</DefineConstants>
-
-    <OutputPath>bin\Debug\</OutputPath>
-    <WarningLevel>4</WarningLevel>
-  </PropertyGroup>
-
-  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
-    <PlatformTarget>AnyCPU</PlatformTarget>
-    <DebugSymbols>false</DebugSymbols>
-    <DebugType>none</DebugType>
-
-    <ErrorReport>prompt</ErrorReport>
-    <DefineConstants>$(DefineConstants);RELEASE;TRACE</DefineConstants>
-
-    <OutputPath>bin\Release\</OutputPath>
-    <WarningLevel>4</WarningLevel>
-  </PropertyGroup>
-
-  <ItemGroup>
-    <EmbeddedResource Include="Assets\**\*" />
-  </ItemGroup>
-
-  <ItemGroup>
-    <!-- MelonLoader Packages - Feel free to remove some if unused -->
-    <PackageReference Include="GangBeasts.GameLibs" Version="1.26.0-gh13" />
-    <PackageReference Include="LavaGang.MelonLoader" Version="0.7.0" />
-    <PackageReference Include="Il2CppInterop.Common" Version="1.4.6-ci.579" />
-		<PackageReference Include="Il2CppInterop.Runtime" Version="1.4.6-ci.579" />
-    <PackageReference Include="Il2CppInterop.HarmonySupport" Version="1.4.6-ci.579" />
-    <PackageReference Include="Iced" Version="1.21.0" />
-		<PackageReference Include="Mono.Cecil" Version="0.11.6" />
-		<PackageReference Include="HarmonyX" Version="2.10.2" />
-		<PackageReference Include="MonoMod" Version="22.7.31.1" />
-		<PackageReference Include="MonoMod.RuntimeDetour" Version="22.7.31.1" />
-		<PackageReference Include="MonoMod.Utils" Version="22.7.31.1" />
-		<PackageReference Include="Samboy063.Tomlet" Version="5.4.0" />
-		<PackageReference Include="Newtonsoft.Json" Version="13.0.3" />
-
-    <Reference Include="ref\**\*.dll"></Reference>
-  </ItemGroup>
-
-  <ItemGroup>
-    <GameDirFile Include="$(SolutionDir)\game_dir.txt"></GameDirFile>
-  </ItemGroup>
-  
-  <Target Name="PostBuild" AfterTargets="PostBuildEvent">
-    <!-- Read game_dir.txt into property -->
-    <ReadLinesFromFile File="@(GameDirFile)">
-      <Output TaskParameter="Lines" PropertyName="GameDir" />
-    </ReadLinesFromFile>
-
-    <!-- Copy the built mod dll into game Mods folder -->
-    <Copy Condition="'$(GameDir)' != ''" SourceFiles="$(TargetPath)" DestinationFolder="$(GameDir)\Mods" />
-  </Target>
-
-  <!-- Generate MelonLoader mod info from MSBuild properties -->
-  <Target Name="AddGeneratedFile" BeforeTargets="BeforeCompile;CoreCompile" Inputs="$(MSBuildAllProjects)" Outputs="$(IntermediateOutputPath)GeneratedFile.cs">
     <PropertyGroup>
-        <MelonLoaderModAuthor Condition="'$(MelonLoaderModAuthor)' == ''">$(Author)</MelonLoaderModAuthor>
-        <MelonLoaderModName Condition="'$(MelonLoaderModName)' == ''">$(AssemblyName)</MelonLoaderModName>
-        <MelonLoaderModVersion Condition="'$(MelonLoaderModVersion)' == ''">$(Version)</MelonLoaderModVersion>
-        <GeneratedText><![CDATA[
+        <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+        <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+
+        <!-- Feel free to change these if needed -->
+        <AssemblyName>GBMTemplates.Standalone</AssemblyName>
+        <Summary>Template mod.</Summary>
+        <Team>TeamName</Team>
+        <Authors>AuthorName</Authors>
+        <Version>1.0.0</Version>
+        <!-- -->
+
+        <TargetFramework>net6.0</TargetFramework>
+
+        <GenerateAssemblyInfo>true</GenerateAssemblyInfo>
+        <DefineConstants>$(DefineConstants);MELONLOADER</DefineConstants>
+
+        <OutputType>Library</OutputType>
+
+        <RestoreAdditionalProjectSources>
+            https://api.nuget.org/v3/index.json;
+            https://nuget.bepinex.dev/v3/index.json
+        </RestoreAdditionalProjectSources>
+
+        <!-- <CopyLocalLockFileAssemblies>true</CopyLocalLockFileAssemblies> -->
+    </PropertyGroup>
+
+    <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+        <PlatformTarget>AnyCPU</PlatformTarget>
+        <DebugSymbols>true</DebugSymbols>
+        <DebugType>embedded</DebugType>
+
+        <ErrorReport>prompt</ErrorReport>
+        <DefineConstants>$(DefineConstants);DEBUG;TRACE</DefineConstants>
+
+        <OutputPath>bin\Debug\</OutputPath>
+        <WarningLevel>4</WarningLevel>
+    </PropertyGroup>
+
+    <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+        <PlatformTarget>AnyCPU</PlatformTarget>
+        <DebugSymbols>false</DebugSymbols>
+        <DebugType>none</DebugType>
+
+        <ErrorReport>prompt</ErrorReport>
+        <DefineConstants>$(DefineConstants);RELEASE;TRACE</DefineConstants>
+
+        <OutputPath>bin\Release\</OutputPath>
+        <WarningLevel>4</WarningLevel>
+    </PropertyGroup>
+
+    <ItemGroup>
+        <EmbeddedResource Include="$(ProjectDir)Assets\**\*"/>
+    </ItemGroup>
+
+    <ItemGroup>
+        <!-- MelonLoader Packages - Feel free to remove some if unused -->
+        <PackageReference Include="GangBeasts.GameLibs" Version="1.26.0-gh13"/>
+        <PackageReference Include="LavaGang.MelonLoader" Version="0.7.3"/>
+        <PackageReference Include="Il2CppInterop.Common" Version="1.5.3"/>
+        <PackageReference Include="Il2CppInterop.Runtime" Version="1.5.3"/>
+        <PackageReference Include="Il2CppInterop.HarmonySupport" Version="1.5.3"/>
+        <PackageReference Include="Iced" Version="1.21.0"/>
+        <PackageReference Include="HarmonyX" Version="2.16.1"/>
+        <PackageReference Include="Samboy063.Tomlet" Version="6.2.0"/>
+        <PackageReference Include="Newtonsoft.Json" Version="13.0.4"/>
+
+        <Reference Include="ref\**\*.dll" />
+    </ItemGroup>
+
+    <ItemGroup>
+        <GameDirFile Include="$(ProjectDir)game_dir.txt" />
+    </ItemGroup>
+
+    <Target Name="PostBuild" AfterTargets="PostBuildEvent">
+        <!-- Read game_dir.txt into property -->
+        <ReadLinesFromFile Condition="'@(GameDirFile)' != '' And Exists('@(GameDirFile)')" File="@(GameDirFile)">
+            <Output TaskParameter="Lines" PropertyName="GameDir"/>
+        </ReadLinesFromFile>
+        
+        <PropertyGroup>
+            <!-- If you have an environment variable labeled GANG_BEASTS_DIR but no game_dir.txt, this will pull that instead -->
+            <GameDir Condition="'$(GameDir)' == ''">$(GANG_BEASTS_DIR)</GameDir>
+        </PropertyGroup>
+
+        <!-- Copy the built mod dll into package Mods folder -->
+        <Copy SourceFiles="$(TargetPath)" DestinationFolder="$(ProjectDir)pkg/Mods"/>
+
+        <Copy Condition="Exists('ref/Mods/**/*.dll') And '$(GameDir)' != ''" SourceFiles="ref/Mods/**/*.dll" DestinationFolder="$(GameDir)/Mods"/>
+        <Copy Condition="Exists('ref/Plugins/**/*.dll') And '$(GameDir)' != ''" SourceFiles="ref/Plugins/**/*.dll" DestinationFolder="$(GameDir)/Plugins"/>
+        <Copy Condition="Exists('ref/UserLibs/**/*.dll') And '$(GameDir)' != ''" SourceFiles="ref/UserLibs/**/*.dll" DestinationFolder="$(GameDir)/UserLibs"/>
+
+        <Exec Command="dotnet tool install -g tcli" />
+        <Exec Command="del $(ProjectDir)pkg\build\*.zip" />
+        <Exec Command="tcli build --config-path $(ProjectDir)pkg/thunderstore.toml" ContinueOnError="true" />
+    </Target>
+
+    <!-- Generate MelonLoader mod info from MSBuild properties -->
+    <Target Name="AddGeneratedFiles" BeforeTargets="BeforeCompile;CoreCompile" Inputs="$(MSBuildAllProjects)" Outputs="$(IntermediateOutputPath)GeneratedFile.cs">
+        <PropertyGroup>
+            <MelonLoaderModAuthor Condition="'$(MelonLoaderModAuthor)' == ''">$(Author)</MelonLoaderModAuthor>
+            <MelonLoaderModdName Condition="'$(MelonLoaderModdName)' == ''">$(AssemblyName)</MelonLoaderModdName>
+            <MelonLoaderModVersion Condition="'$(MelonLoaderModVersion)' == ''">$(Version)</MelonLoaderModVersion>
+            <GeneratedTextInfo><![CDATA[
 namespace $(RootNamespace)
 {
-internal static class MyModInfo
-{
-    public const string Author = "$(MelonLoaderModAuthor)"%3B
-    public const string Name = "$(MelonLoaderModName)"%3B
-    public const string Version = "$(MelonLoaderModVersion)"%3B
+    internal static class MyModInfo
+    {
+        public const string Author = "$(MelonLoaderModAuthor)"%3B
+        public const string Name = "$(MelonLoaderModdName)"%3B
+        public const string Version = "$(MelonLoaderModVersion)"%3B
+    }
 }
-}
-  ]]></GeneratedText>
-        <GeneratedFilePath>$(IntermediateOutputPath)/MyModInfo.cs</GeneratedFilePath>
-    </PropertyGroup>
-    <ItemGroup>
-        <Compile Include="$(GeneratedFilePath)" />
-        <FileWrites Include="$(GeneratedFilePath)" />
-    </ItemGroup>
-    <WriteLinesToFile Lines="$(GeneratedText)" File="$(GeneratedFilePath)" WriteOnlyWhenDifferent="true" Overwrite="true" />
-  </Target>
+                ]]></GeneratedTextInfo>
+            <GeneratedFile1Path>$(IntermediateOutputPath)/MyModInfo.cs</GeneratedFile1Path>
+        </PropertyGroup>
+        <ItemGroup>
+            <Compile Include="$(GeneratedFile1Path)"/>
+            <FileWrites Include="$(GeneratedFile1Path)"/>
+        </ItemGroup>
+        <WriteLinesToFile Lines="$(GeneratedTextInfo)" File="$(GeneratedFile1Path)" WriteOnlyWhenDifferent="true" Overwrite="true"/>
+
+        <PropertyGroup>
+            <GeneratedTextManifestJson>
+                <![CDATA[ 
+# This file is automatically managed by `GBMTemplates.Standalone.csproj`. Any changes made to the written file will not be kept.
+[config]
+schemaVersion = "0.0.1"
+
+[package]
+namespace = "$(Team)"
+name = "$(AssemblyName)"
+versionNumber = "$(Version)"
+description = "$(Summary)"
+websiteUrl = "$(WebsiteUrl)"
+containsNsfwContent = false
+[package.dependencies]
+LavaGang-MelonLoader = "0.7.3"
+
+
+[build]
+icon = "./icon.png"
+readme = "./README.md"
+outdir = "./build"
+
+
+[publish]
+repository = "https://thunderstore.io"
+communities = [ "gang-beasts" ]
+[publish.categories]
+gang-beasts = [ "mods" ]
+                ]]>
+            </GeneratedTextManifestJson>
+            <GeneratedFile2Path>$(ProjectDir)/pkg/thunderstore.toml</GeneratedFile2Path>
+        </PropertyGroup>
+        <WriteLinesToFile Lines="$(GeneratedTextManifestJson)" File="$(GeneratedFile2Path)" WriteOnlyWhenDifferent="true" Overwrite="true"/>
+        <Copy Condition="Exists('$(ProjectDir)README.md')" SourceFiles="$(ProjectDir)README.md" DestinationFolder="$(ProjectDir)pkg"/>
+    </Target>
 </Project>

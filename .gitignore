@@ -403,3 +403,4 @@ ref/**/*
 !ref/README.*
 
 templates/GBMTemplates.Standalone/*.sln
+.idea/

@@ -15,11 +15,11 @@
   "sourceName": "GBMTemplates.Standalone",
   "preferNameDirectory": true,
   "symbols": {
-    "modName": {
-      "displayName": "Mod Name",
+    "teamName": {
+      "displayName": "Team Name",
       "type": "parameter",
-      "defaultValue": "HelloWorldML",
-      "replaces": "ModName"
+      "defaultValue": "NewTeam",
+      "replaces": "TeamName"
     },
     "authorName": {
       "displayName": "Author Name",
