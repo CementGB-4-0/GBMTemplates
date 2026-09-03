@@ -407,6 +407,8 @@ ref/*.dll
 ref/Il2CppAssemblies/**/*.dll
 !ref/README.*
 
+game_dir.txt
+
 # Distribution ignores
 dist/
 build/

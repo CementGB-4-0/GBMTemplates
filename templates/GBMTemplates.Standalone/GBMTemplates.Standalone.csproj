@@ -14,40 +14,28 @@
         <TargetFramework>net6.0</TargetFramework>
 
         <GenerateAssemblyInfo>true</GenerateAssemblyInfo>
-        <DefineConstants>$(DefineConstants);MELONLOADER</DefineConstants>
+        <DefineConstants>$(DefineConstants);TRACE;MELONLOADER</DefineConstants>
 
         <OutputType>Library</OutputType>
-
-        <RestoreAdditionalProjectSources>
-            https://api.nuget.org/v3/index.json;
-            https://nuget.bepinex.dev/v3/index.json
-        </RestoreAdditionalProjectSources>
-
         <!-- <CopyLocalLockFileAssemblies>true</CopyLocalLockFileAssemblies> -->
+
+        <PlatformTarget>AnyCPU</PlatformTarget>
+        <WarningLevel>4</WarningLevel>
+        <ErrorReport>prompt</ErrorReport>
     </PropertyGroup>
 
     <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
-        <PlatformTarget>AnyCPU</PlatformTarget>
         <DebugSymbols>true</DebugSymbols>
         <DebugType>embedded</DebugType>
-
-        <ErrorReport>prompt</ErrorReport>
-        <DefineConstants>$(DefineConstants);DEBUG;TRACE</DefineConstants>
-
+        <DefineConstants>$(DefineConstants);DEBUG</DefineConstants>
         <OutputPath>bin\Debug\</OutputPath>
-        <WarningLevel>4</WarningLevel>
     </PropertyGroup>
 
     <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
-        <PlatformTarget>AnyCPU</PlatformTarget>
         <DebugSymbols>false</DebugSymbols>
         <DebugType>none</DebugType>
-
-        <ErrorReport>prompt</ErrorReport>
-        <DefineConstants>$(DefineConstants);RELEASE;TRACE</DefineConstants>
-
+        <DefineConstants>$(DefineConstants);RELEASE</DefineConstants>
         <OutputPath>bin\Release\</OutputPath>
-        <WarningLevel>4</WarningLevel>
     </PropertyGroup>
 
     <ItemGroup>
@@ -56,7 +44,7 @@
 
     <ItemGroup>
         <!-- MelonLoader Packages - Feel free to remove some if unused -->
-        <PackageReference Include="GangBeasts.GameLibs" Version="1.26.0-gh13"/>
+        <PackageReference Include="GangBeasts.GameLibs" Version="1.27.0"/>
         <PackageReference Include="LavaGang.MelonLoader" Version="0.7.3"/>
         <PackageReference Include="Il2CppInterop.Common" Version="1.5.3"/>
         <PackageReference Include="Il2CppInterop.Runtime" Version="1.5.3"/>
@@ -83,17 +71,21 @@
             <!-- If you have an environment variable labeled GANG_BEASTS_DIR but no game_dir.txt, this will pull that instead -->
             <GameDir Condition="'$(GameDir)' == ''">$(GANG_BEASTS_DIR)</GameDir>
         </PropertyGroup>
-
-        <!-- Copy the built mod dll into package Mods folder -->
-        <Copy SourceFiles="$(TargetPath)" DestinationFolder="$(ProjectDir)pkg/Mods"/>
-
+        
+        <!-- Copy ref dlls into respective folders in game dir -->
         <Copy Condition="Exists('ref/Mods/**/*.dll') And '$(GameDir)' != ''" SourceFiles="ref/Mods/**/*.dll" DestinationFolder="$(GameDir)/Mods"/>
         <Copy Condition="Exists('ref/Plugins/**/*.dll') And '$(GameDir)' != ''" SourceFiles="ref/Plugins/**/*.dll" DestinationFolder="$(GameDir)/Plugins"/>
         <Copy Condition="Exists('ref/UserLibs/**/*.dll') And '$(GameDir)' != ''" SourceFiles="ref/UserLibs/**/*.dll" DestinationFolder="$(GameDir)/UserLibs"/>
+        
+        <Copy SourceFiles="$(TargetPath)" DestinationFolder="$(ProjectDir)pkg/dist/$(MelonTypeFolder)" />
 
         <Exec Command="dotnet tool install -g tcli" />
         <Exec Command="del $(ProjectDir)pkg\build\*.zip" />
         <Exec Command="tcli build --config-path $(ProjectDir)pkg/thunderstore.toml" ContinueOnError="true" />
+        
+        <!-- Unzip built package to game Mods folder -->
+        <Exec Condition="'$(GameDir)' != ''" Command="mkdir &quot;$(GameDir)\Mods\$(Team)-$(AssemblyName)-$(Version)&quot;" />
+        <Exec Condition="'$(GameDir)' != ''" Command="tar -xf &quot;$(ProjectDir)pkg\build\$(Team)-$(AssemblyName)-$(Version).zip&quot; -C &quot;$(GameDir)\Mods\$(Team)-$(AssemblyName)-$(Version)&quot;" />
     </Target>
 
     <!-- Generate MelonLoader mod info from MSBuild properties -->
@@ -144,6 +136,10 @@ icon = "./icon.png"
 readme = "./README.md"
 outdir = "./build"
 
+[[build.copy]]
+source = "./dist"
+target = ""
+
 
 [publish]
 repository = "https://thunderstore.io"
@@ -155,6 +151,7 @@ gang-beasts = [ "mods" ]
             <GeneratedFile2Path>$(ProjectDir)/pkg/thunderstore.toml</GeneratedFile2Path>
         </PropertyGroup>
         <WriteLinesToFile Lines="$(GeneratedTextManifestJson)" File="$(GeneratedFile2Path)" WriteOnlyWhenDifferent="true" Overwrite="true"/>
+        
         <Copy Condition="Exists('$(ProjectDir)README.md')" SourceFiles="$(ProjectDir)README.md" DestinationFolder="$(ProjectDir)pkg"/>
     </Target>
 </Project>
